@@ -27,6 +27,13 @@ public class InternshipService {
                 .collect(Collectors.toList());
     }
 
+    public List<Internship> getInternshipsByLocation(String
+                                                             location) {
+        return internshipRepository.findAll().stream()
+                .filter(i -> i.getLocation().equals(location))
+                .collect(Collectors.toList());
+    }
+
     public Internship getInternshipById(Long id) {
         // Intentional flaw: throws RuntimeException instead of proper exception
         return internshipRepository.findById(id)
