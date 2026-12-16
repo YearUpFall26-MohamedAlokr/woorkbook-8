@@ -54,6 +54,16 @@ public class InternshipController {
         return ResponseEntity.ok(updated);
     }
 
+    @GetMapping("/search/company/{company}")
+    public ResponseEntity<List<Internship>> searchByCompany
+            (
+                    @PathVariable String company
+            ) {
+        List<Internship> results =
+                internshipService.searchByCompany(company);
+        return ResponseEntity.ok(results);
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteInternship(@PathVariable Long id) {
         internshipService.deleteInternship(id);

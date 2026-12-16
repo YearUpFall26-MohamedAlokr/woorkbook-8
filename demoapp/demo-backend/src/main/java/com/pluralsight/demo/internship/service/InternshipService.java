@@ -27,6 +27,12 @@ public class InternshipService {
                 .collect(Collectors.toList());
     }
 
+    public List<Internship> searchByCompany(String company) {
+        return internshipRepository.findAll().stream()
+                .filter(i -> i.getCompany().contains(company))
+                .filter(Internship::isPublished)
+                .collect(Collectors.toList());
+    }
     public List<Internship> getInternshipsByLocation(String
                                                              location) {
         return internshipRepository.findAll().stream()
