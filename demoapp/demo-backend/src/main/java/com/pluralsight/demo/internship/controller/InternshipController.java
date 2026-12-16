@@ -55,10 +55,7 @@ public class InternshipController {
     }
 
     @GetMapping("/search/company/{company}")
-    public ResponseEntity<List<Internship>> searchByCompany
-            (
-                    @PathVariable String company
-            ) {
+    public ResponseEntity<List<Internship>> searchByCompany(@PathVariable String company) {
         List<Internship> results =
                 internshipService.searchByCompany(company);
         return ResponseEntity.ok(results);

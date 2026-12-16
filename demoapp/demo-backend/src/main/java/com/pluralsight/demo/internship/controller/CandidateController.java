@@ -1,6 +1,7 @@
 package com.pluralsight.demo.internship.controller;
 
 import com.pluralsight.demo.internship.model.Candidate;
+import com.pluralsight.demo.internship.model.Internship;
 import com.pluralsight.demo.internship.service.CandidateService;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.ResponseEntity;
@@ -56,6 +57,11 @@ public class CandidateController {
             candidates = candidateService.getAllCandidates();
         }
         return ResponseEntity.ok(candidates);
+    }
+    @GetMapping("/search/name/{name}")
+    public ResponseEntity<List<Candidate>> searchByName(@PathVariable String name) {
+        List<Candidate> results = candidateService.searchByName(name);
+        return ResponseEntity.ok(results);
     }
 
     @DeleteMapping("/{id}")

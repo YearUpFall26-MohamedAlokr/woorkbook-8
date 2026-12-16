@@ -33,6 +33,7 @@ public class InternshipService {
                 .filter(Internship::isPublished)
                 .collect(Collectors.toList());
     }
+
     public List<Internship> getInternshipsByLocation(String
                                                              location) {
         return internshipRepository.findAll().stream()
